@@ -314,6 +314,35 @@ const structuredData = isBlogPost
         margin: 2rem 0;
       }
 
+      /* Markdown comes through the slot without Astro's scoped attributes. */
+      .prose :global(.table-scroll) {
+        overflow-x: auto;
+        margin: 1.5rem 0 2rem;
+      }
+
+      .prose :global(table) {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: clamp(1rem, 2vw, 1.125rem);
+        line-height: 1.6;
+        text-align: left;
+      }
+
+      .prose :global(th),
+      .prose :global(td) {
+        border: 1px solid #94a3b8;
+        padding: clamp(0.5rem, 1.5vw, 0.875rem);
+        min-width: 5em;
+        overflow-wrap: anywhere;
+        vertical-align: top;
+      }
+
+      .prose :global(th) {
+        background: #e6f1f8;
+        color: var(--text-on-light, #1f2937);
+        font-weight: 700;
+      }
+
       .prose hr {
         border: none;
         height: 1px;

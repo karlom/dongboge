@@ -32,16 +32,26 @@ function getLegacyBlogRedirects() {
 	return redirects;
 }
 
-/** @typedef {{ type?: string, tagName?: string, children?: HtmlNode[] }} HtmlNode */
+/** @typedef {{ type?: string, tagName?: string, properties?: Record<string, unknown>, children?: HtmlNode[] }} HtmlNode */
 /** @returns {(tree: HtmlNode) => void} */
-function demoteMarkdownH1() {
+function formatMarkdown() {
 	return (tree) => {
 		/** @param {HtmlNode} node */
 		const visit = (node) => {
 			if (node?.type === 'element' && node.tagName === 'h1') {
 				node.tagName = 'h2';
 			}
-			for (const child of node?.children ?? []) visit(child);
+			if (!node.children) return;
+			node.children = node.children.map(child => {
+				visit(child);
+				if (child.tagName !== 'table') return child;
+				return {
+					type: 'element',
+					tagName: 'div',
+					properties: { className: ['table-scroll'], tabIndex: 0, role: 'region', ariaLabel: '表格，可横向滚动' },
+					children: [child],
+				};
+			});
 		};
 		visit(tree);
 	};
@@ -57,7 +67,7 @@ export default defineConfig({
 	trailingSlash: 'always',
 	redirects: getLegacyBlogRedirects(),
 	markdown: {
-		rehypePlugins: [demoteMarkdownH1],
+		rehypePlugins: [formatMarkdown],
 	},
 	integrations: [
 		mdx(),
