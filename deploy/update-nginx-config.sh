@@ -117,16 +117,9 @@ server {
         proxy_set_header X-Forwarded-Server $host;
     }
 
-    # 联系表单页面（精确匹配）
+    # 联系页已静态生成，统一到带斜杠的地址
     location = /contact {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Host $host;
-        proxy_set_header X-Forwarded-Server $host;
+        return 301 /contact/$is_args$args;
     }
 
     # 静态资源文件（高优先级）
@@ -253,7 +246,7 @@ echo -e "${BLUE}  - 代理服务: 127.0.0.1:3000${NC}"
 # 显示当前配置的关键信息
 echo -e "${BLUE}🔍 当前配置关键信息：${NC}"
 echo -e "${BLUE}  - SSL证书路径: /etc/letsencrypt/live/dongboge.cn/${NC}"
-echo -e "${BLUE}  - 动态路由: /api/, /admin/, /contact${NC}"
+echo -e "${BLUE}  - 动态路由: /api/, /admin/${NC}"
 echo -e "${BLUE}  - 静态文件缓存: 1年${NC}"
 echo -e "${BLUE}  - HTML文件缓存: 1小时${NC}"
 
