@@ -135,6 +135,19 @@
 
     <!-- 博客文章 -->
     <url>
+        <loc>https://dongboge.cn/blog/ai-learning-judgment-system-thinking/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <image:image>
+            <image:loc>https://dongboge.cn/_astro/ai-stairs-cover.BSXYNf6Q.jpg</image:loc>
+            <image:title>AI 时代最值得培养的三种能力：学习力、判断力和系统力</image:title>
+            <image:caption>AI 越来越聪明，普通人和企业应该学习什么？东波哥结合四五十场企业 AI 培训经历，从真实案例出发，分享学习力、判断力和系统力三阶梯方法，以及如何将个人经验转化为可复用的 AI 工作流。</image:caption>
+        </image:image>
+    </url>
+
+    <!-- 博客文章 -->
+    <url>
         <loc>https://dongboge.cn/blog/dify-enterprise-use-cases/</loc>
         <lastmod>2026-06-21</lastmod>
         <changefreq>monthly</changefreq>
