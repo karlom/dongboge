@@ -385,13 +385,14 @@ const categoryCounts = Object.fromEntries(
                       width={400}
                       height={200}
                       src={post.data.heroImage}
-                      alt={post.data.title}
+                      alt={post.data.heroAlt ?? post.data.title}
                     />
                   </div>
                 )}
                 <div class="blog-card-content">
                   <span class="blog-card-category">{post.data.category}</span>
                   <h2 class="blog-card-title">{post.data.title}</h2>
+                  {post.data.summary && <p class="mb-3 text-sm text-gray-600">{post.data.summary}</p>}
                   <div class="blog-card-date">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path

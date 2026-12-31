@@ -20,6 +20,8 @@ import {
 
 interface Props {
   title: string;
+  seoTitle?: string;
+  heroAlt?: string;
   description: string;
   slug?: string;
   pubDate: Date;
@@ -36,6 +38,8 @@ interface Props {
 
 const {
   title,
+  seoTitle,
+  heroAlt,
   description,
   slug,
   pubDate,
@@ -89,10 +93,10 @@ const structuredData = isBlogPost
 <html lang="zh-CN">
   <head>
     <BaseHead
-      title={title}
+      title={seoTitle ?? title}
       description={description}
       image={heroImage}
-      imageAlt={`${title}文章配图`}
+      imageAlt={heroAlt ?? `${title}文章配图`}
       type={isBlogPost ? "article" : "profile"}
       author={author}
       publishedTime={isBlogPost ? pubDate : undefined}
@@ -390,7 +394,7 @@ const structuredData = isBlogPost
                 width={1000}
                 height={500}
                 src={heroImage}
-                alt={title}
+                alt={heroAlt ?? title}
               />
             </div>
           )

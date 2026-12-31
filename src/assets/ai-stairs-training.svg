@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270">
+  <rect width="1000" height="270" rx="18" fill="#fff1d9"/>
+  <g fill="#12344a" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+    <path d="M100 105H900M900 183V220H100V183" stroke="#08756e" stroke-width="4" fill="none"/>
+    <path d="M190 93l22 12-22 12M390 93l22 12-22 12M590 93l22 12-22 12M790 93l22 12-22 12M88 195l12-22 12 22" fill="#08756e"/>
+    <g fill="#bd3e15">
+      <circle cx="100" cy="105" r="30"/><circle cx="300" cy="105" r="30"/><circle cx="500" cy="105" r="30"/><circle cx="700" cy="105" r="30"/><circle cx="900" cy="105" r="30"/>
+    </g>
+    <g fill="white" font-size="30" font-weight="bold">
+      <text x="100" y="115">1</text><text x="300" y="115">2</text><text x="500" y="115">3</text><text x="700" y="115">4</text><text x="900" y="115">5</text>
+    </g>
+    <g font-size="34" font-weight="bold">
+      <text x="100" y="56">需求调研</text><text x="300" y="56">课程设计</text><text x="500" y="56">课程准备</text><text x="700" y="56">培训交付</text><text x="900" y="56">课后复盘</text>
+    </g>
+    <text x="500" y="191" fill="#08756e" font-size="31">把反馈和案例带入下一轮培训</text>
+  </g>
+</svg>
