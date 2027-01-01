@@ -8,6 +8,7 @@ author: "杨东波"
 category: "工作与商业"
 tags: ["AI 创业", "企业 AI 培训", "个人 AI 私教", "一人公司", "AI 落地", "年末复盘"]
 heroImage: "../../assets/2027-new-year-ai-business-cover.jpg"
+heroImageOrigin: true
 heroAlt: "年末外出交流时拍摄的艺术茶空间"
 slug: "2026-year-end-ai-business-conversations"
 ---

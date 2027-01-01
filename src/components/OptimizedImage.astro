@@ -1,6 +1,6 @@
 ---
 import { processImagePath } from "../utils/imageUtils";
-import { cdnUrl } from "../cdnConfig";
+import { cdnUrl, CDN_URL } from "../cdnConfig";
 
 interface Props {
   src: any; // 可以是字符串路径或图像对象
@@ -10,6 +10,7 @@ interface Props {
   height?: number;
   title?: string;
   loading?: "lazy" | "eager" | null | undefined;
+  preferOrigin?: boolean;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   height,
   title,
   loading,
+  preferOrigin = false,
 } = Astro.props;
 
 // 统一处理所有类型的src为字符串路径
@@ -66,6 +68,12 @@ if (typeof src === "string") {
 } else {
   // 其他情况，转换为字符串后处理
   finalSrc = processImagePath(String(src));
+}
+
+// Opt in for covers that have had CDN delivery issues. Astro assets are also
+// served by the origin; keep existing CDN behavior for all other images.
+if (preferOrigin && finalSrc.startsWith(CDN_URL + "/_astro/")) {
+  finalSrc = finalSrc.slice(CDN_URL.length);
 }
 ---
 

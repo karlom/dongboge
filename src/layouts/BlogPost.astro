@@ -22,6 +22,7 @@ interface Props {
   title: string;
   seoTitle?: string;
   heroAlt?: string;
+  heroImageOrigin?: boolean;
   description: string;
   slug?: string;
   pubDate: Date;
@@ -40,6 +41,7 @@ const {
   title,
   seoTitle,
   heroAlt,
+  heroImageOrigin = false,
   description,
   slug,
   pubDate,
@@ -423,6 +425,7 @@ const structuredData = isBlogPost
                 width={1000}
                 height={500}
                 src={heroImage}
+                preferOrigin={heroImageOrigin}
                 alt={heroAlt ?? title}
               />
             </div>

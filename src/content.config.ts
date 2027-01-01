@@ -18,6 +18,7 @@ const blog = defineCollection({
 			updatedDate: z.coerce.date().optional(),
 			reviewedDate: z.coerce.date().optional(),
 			heroImage: image().optional(),
+			heroImageOrigin: z.boolean().default(false),
 			tags: z.array(z.string()).default([]),
 			category: z.enum(BLOG_CATEGORIES),
 			author: z.string().default('杨东波'),

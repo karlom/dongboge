@@ -266,7 +266,8 @@ const navigationSections = [
 								<!-- 文章图片 -->
 								<div class="relative overflow-hidden lg:w-1/3">
 									<OptimizedImage 
-										src={blogPost.data.heroImage || cdnUrl('/blog-placeholder-1.svg')} 
+										src={blogPost.data.heroImage || cdnUrl('/blog-placeholder-1.svg')}
+										preferOrigin={blogPost.data.heroImageOrigin}
 										alt={blogPost.data.title}
 										class="w-full h-48 lg:h-full object-cover group-hover:scale-110 transition-transform duration-300"
 									/>
